@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Kanakku — the invoice auditor your shop never had</title>
+<meta name="description" content="An AI agent that audits supplier invoices for small shops: it prices every overcharge in rupees and drafts the dispute." />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">க</span>
+      <div>
+        <h1>Kanakku</h1>
+        <p class="tag">The invoice auditor your shop never had</p>
+      </div>
+    </div>
+    <div class="topmeta">
+      <span class="pill">AI Agent Hackathon 2026</span>
+      <span class="pill ghost" id="keyState">model: checking…</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <p class="lede">A shopkeeper checks the goods, not the arithmetic. Suppliers know it. Kanakku reads the invoice, checks every line against the rate you agreed and what you paid last time, prices the difference in rupees, and writes the message that gets it fixed.</p>
+    <div class="steps" aria-label="how it works">
+      <span><b>1</b> read the invoice</span>
+      <span><b>2</b> check every line</span>
+      <span><b>3</b> price the leakage</span>
+      <span><b>4</b> draft the dispute</span>
+    </div>
+  </section>
+
+  <div class="grid">
+    <section class="panel input-panel">
+      <div class="panel-head">
+        <h2>Invoice in</h2>
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-tab="sample" role="tab">Samples</button>
+          <button class="tab" data-tab="paste" role="tab">Paste text</button>
+        </div>
+      </div>
+
+      <div id="tab-sample" class="tabbody">
+        <p class="hint">Three real-shaped invoices from a Chennai kirana. Two carry planted errors.</p>
+        <div id="sampleList" class="sample-list"></div>
+      </div>
+
+      <div id="tab-paste" class="tabbody hidden">
+        <p class="hint">Paste an invoice as text, one line per item: <code>description | qty | rate | gst%</code></p>
+        <textarea id="pasteBox" rows="10" spellcheck="false" placeholder="Wheat flour 10kg | 10 | 410 | 5&#10;Sunflower oil 5L | 4 | 790 | 5&#10;Sugar 50kg | 3 | 2250 | 5"></textarea>
+        <button id="runPaste" class="btn primary">Read this invoice</button>
+      </div>
+
+      <div class="panel-foot">
+        <button id="runAgent" class="btn primary wide">Run the audit</button>
+        <p class="micro" id="runNote">The audit is arithmetic on your own data. The model only reads text and writes the message.</p>
+      </div>
+    </section>
+
+    <section class="panel result-panel">
+      <div class="panel-head">
+        <h2>Audit</h2>
+        <span class="micro" id="invoiceLabel">no invoice loaded</span>
+      </div>
+
+      <div class="cards" id="cards">
+        <div class="card"><span class="k">Invoice value</span><span class="v" id="vValue">—</span></div>
+        <div class="card accent"><span class="k">At stake</span><span class="v" id="vExposure">—</span></div>
+        <div class="card"><span class="k">Leakage</span><span class="v" id="vPct">—</span></div>
+        <div class="card"><span class="k">Findings</span><span class="v" id="vCount">—</span></div>
+      </div>
+
+      <div id="findings" class="findings">
+        <p class="empty">Load a sample and run the audit.</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="grid lower">
+    <section class="panel">
+      <div class="panel-head">
+        <h2>What the agent did</h2>
+        <span class="micro">deterministic checks, in order</span>
+      </div>
+      <ol id="trace" class="trace"><li class="empty">No run yet.</li></ol>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Dispute message</h2>
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-lang="en" role="tab">English</button>
+          <button class="tab" data-lang="ta" role="tab">தமிழ்</button>
+        </div>
+      </div>
+      <pre id="draft" class="draft">Run the audit and the message appears here, ready to send on WhatsApp.</pre>
+      <div class="panel-foot row">
+        <button id="copyDraft" class="btn">Copy</button>
+        <span class="micro" id="advice"></span>
+      </div>
+    </section>
+  </div>
+
+  <section class="panel notes">
+    <h2>Why this problem</h2>
+    <div class="note-grid">
+      <div>
+        <h3>Nobody checks</h3>
+        <p>A small shop buys on credit from three or four suppliers. The invoice arrives with the goods, the owner signs it, and pays at month end. Rates creep, quantities are padded, GST slabs are wrong. Every rupee is small; the month is not.</p>
+      </div>
+      <div>
+        <h3>Billing software does not help</h3>
+        <p>Tally and Vyapar record what you tell them. They do not know the rate you agreed with that supplier, or what he charged you last week, so they cannot tell you that this invoice is wrong.</p>
+      </div>
+      <div>
+        <h3>What makes it an agent</h3>
+        <p>It reads, it chooses which checks to run, it calls the rate card and the purchase history as tools, it decides severity, and it acts: a dispute message in the language the supplier reads, a payment advice that holds back exactly the disputed amount.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>Built solo for the Cosmicraft Labs AI Agent Hackathon 2026. Figures come from the deterministic engine; the model reads text and drafts messages, and never touches a number.</p>
+  </footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
