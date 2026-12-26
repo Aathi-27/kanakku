@@ -7,7 +7,7 @@ gets it fixed.
 Built solo for the **Cosmicraft Labs AI Agent Hackathon 2026**.
 
 - Live app: https://kanakku-audit.netlify.app/
-- Demo video (1:32): https://github.com/Aathi-27/kanakku/releases/download/v1.0/kanakku-demo-web.mp4
+- Demo video (1:32): https://aathi-27.github.io/kanakku/kanakku-demo-web.mp4
 
 ## The problem
 
